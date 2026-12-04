@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support de cours – Cybersécurité</title>
+<style>
+:root{color-scheme:light;--bg:#f6f4ef;--sf:#fff;--ink:#1b2430;--mut:#58636f;--ln:#d9d4c7;--ac:#1f4e79;--soft:#e8eef5;--ok:#e6f3e8;--wn:#fff1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14181f;--sf:#1c222c;--ink:#e8ebf0;--mut:#9aa6b4;--ln:#323b49;--ac:#7fb4e8;--soft:#222b38;--ok:#1d3224;--wn:#3a2f16}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14181f;--sf:#1c222c;--ink:#e8ebf0;--mut:#9aa6b4;--ln:#323b49;--ac:#7fb4e8;--soft:#222b38;--ok:#1d3224;--wn:#3a2f16}
+*{box-sizing:border-box}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,"Times New Roman",serif}
+h1,h2,h3,nav,.box b,th{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 20px;border-bottom:3px solid var(--ac)}
+h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 6px;line-height:1.1}
+header p{margin:0;color:var(--mut)}
+nav{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px 18px;margin:22px 0}
+nav b{display:block;margin-bottom:6px}
+nav ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px;font-size:.95rem}
+nav a{color:var(--ac)}
+h2{font-size:1.65rem;margin:0 0 4px;color:var(--ac)}
+section{padding:36px 0 6px;border-top:1px solid var(--ln)}
+h3{font-size:1.1rem;margin:22px 0 6px}
+p{margin:0 0 12px}
+.obj{background:var(--soft);padding:10px 14px;border-radius:6px;font-size:.95rem;margin:10px 0 14px}
+.box{border-left:5px solid var(--ac);background:var(--ok);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.box.w2{background:var(--wn);border-color:#c27a00}
+.box b{display:block;margin-bottom:2px}
+.box ul{margin:4px 0 0;padding-left:1.2em}
+ul,ol{margin:0 0 12px;padding-left:1.4em}
+.tb{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--sf)}
+th,td{border:1px solid var(--ln);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.88em}
+code{background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--sf);border:1px solid var(--ln);padding:10px 14px;border-radius:6px;overflow-x:auto;margin:8px 0 14px}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:6px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-family:system-ui,sans-serif;font-weight:600}
+details p{margin:8px 0 0;font-size:.95rem;color:var(--mut)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+footer{padding:30px 0 50px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--ln);margin-top:30px}
+@media(max-width:600px){nav ol{columns:1}}
+@media print{section{break-inside:avoid-page}details{break-inside:avoid}details>p{display:block}}
+</style></head><body><div class="w">
+<header><h1>Cybersécurité : support de cours</h1><p>Des bases à la spécialité : 12 chapitres, objectifs, à retenir et questions de révision. Synthèse des quatre supports fournis.</p></header>
+<div class="box w2" style="margin-top:20px"><b>Cadre légal</b>Ne testez jamais un système sans autorisation écrite. Les exercices se font en labo personnel (machines virtuelles) ou sur des plateformes légales (TryHackMe, HackTheBox, PortSwigger Academy).</div>
+<nav><b>Sommaire</b><ol>
+<li><a href="#c1">Fondamentaux</a></li><li><a href="#c2">Réseaux</a></li><li><a href="#c3">Menaces et malwares</a></li><li><a href="#c4">Cryptographie</a></li><li><a href="#c5">Linux et systèmes</a></li><li><a href="#c6">Sécurité web</a></li><li><a href="#c7">Identités et accès (IAM)</a></li><li><a href="#c8">Défense réseau et supervision</a></li><li><a href="#c9">Hacking éthique</a></li><li><a href="#c10">Incidents et forensic</a></li><li><a href="#c11">Cloud, conteneurs, DevSecOps</a></li><li><a href="#c12">GRC, carrière, certifications</a></li></ol></nav>
+
+<section id="c1"><h2>1. Fondamentaux de la cybersécurité</h2>
+<div class="obj"><b>Objectifs :</b> définir les termes clés, expliquer la triade CIA, distinguer authentification et autorisation.</div>
+<p>La cybersécurité protège les systèmes, réseaux, données et utilisateurs contre les accès non autorisés, les attaques, les dégâts et le vol. Elle repose sur trois piliers : les personnes, les processus et la technologie.</p>
+<div class="tb"><table><tr><th>Terme</th><th>Définition</th></tr>
+<tr><td>Actif</td><td>Tout ce qui a de la valeur (donnée, système, utilisateur)</td></tr>
+<tr><td>Menace</td><td>Cause potentielle de dommage</td></tr>
+<tr><td>Vulnérabilité</td><td>Faiblesse exploitable</td></tr>
+<tr><td>Exploit</td><td>Technique qui profite d’une vulnérabilité</td></tr>
+<tr><td>Risque</td><td>Probabilité qu’une menace exploite une vulnérabilité, avec un impact</td></tr>
+<tr><td>Attaque</td><td>Tentative réelle d’exploiter une vulnérabilité</td></tr></table></div>
+<h3>La triade CIA</h3>
+<ul><li><b>Confidentialité</b> : seules les personnes autorisées lisent les données (chiffrement, droits).</li><li><b>Intégrité</b> : les données ne sont pas modifiées sans autorisation (hash, signatures).</li><li><b>Disponibilité</b> : le service fonctionne quand on en a besoin (sauvegardes, anti-DDoS).</li></ul>
+<h3>Authentification et autorisation</h3>
+<p>L’authentification vérifie <i>qui vous êtes</i> (mot de passe, OTP, biométrie). L’autorisation décide <i>ce que vous pouvez faire</i> (admin : supprimer ; utilisateur : consulter).</p>
+<h3>Types de contrôles</h3>
+<p>Préventif (pare-feu), détectif (IDS, supervision), correctif (correctifs, sauvegardes), dissuasif (politiques, lois), physique (caméras, badges).</p>
+<div class="box"><b>À retenir</b><ul><li>Menace + vulnérabilité = risque.</li><li>Moindre privilège et défense en profondeur : plusieurs couches, jamais un seul outil.</li><li>La sécurité est un processus continu.</li></ul></div>
+<details><summary>Question : différence entre menace, vulnérabilité et risque ?</summary><p>La menace est le danger (un pirate), la vulnérabilité la faille (logiciel non patché), le risque la probabilité que l’un exploite l’autre, pondérée par l’impact.</p></details>
+<details><summary>Question : quel pilier de la CIA une attaque DDoS vise-t-elle ?</summary><p>La disponibilité : rien n’est volé, mais le service devient inutilisable.</p></details></section>
+
+<section id="c2"><h2>2. Les réseaux pour la sécurité</h2>
+<div class="obj"><b>Objectifs :</b> situer un protocole dans OSI/TCP-IP, connaître les ports clés, expliquer DNS, HTTPS, pare-feu et VPN.</div>
+<div class="tb"><table><tr><th>#</th><th>Couche OSI</th><th>Rôle / exemples</th></tr>
+<tr><td>7</td><td>Application</td><td>HTTP, DNS, SMTP, SSH</td></tr><tr><td>6</td><td>Présentation</td><td>Format, compression, chiffrement</td></tr><tr><td>5</td><td>Session</td><td>Ouverture et fermeture du dialogue</td></tr><tr><td>4</td><td>Transport</td><td>TCP (fiable), UDP (rapide) ; ports</td></tr><tr><td>3</td><td>Réseau</td><td>Adresses IP, routage ; paquets</td></tr><tr><td>2</td><td>Liaison</td><td>Adresses MAC, switch ; trames</td></tr><tr><td>1</td><td>Physique</td><td>Câbles, signaux, bits</td></tr></table></div>
+<p>TCP/IP simplifie en 4 couches : Application, Transport, Internet, Accès réseau. Mnémotechnique de 1 à 7 : « Please Do Not Throw Sausage Pizza Away ».</p>
+<div class="tb"><table><tr><th>Protocole</th><th>Port</th><th>Conseil sécurité</th></tr>
+<tr><td>HTTP / HTTPS</td><td>80 / 443</td><td>Préférer HTTPS (TLS)</td></tr><tr><td>SSH</td><td>22</td><td>Clés, root désactivé</td></tr><tr><td>FTP</td><td>21</td><td>Utiliser SFTP ou FTPS</td></tr><tr><td>DNS</td><td>53</td><td>DNSSEC, DoT/DoH</td></tr><tr><td>SMTP / IMAP</td><td>25 / 143</td><td>TLS ; IMAPS (993)</td></tr><tr><td>RDP</td><td>3389</td><td>VPN + MFA</td></tr></table></div>
+<h3>Adressage et DNS</h3>
+<p>IPv4 : 32 bits ; IPv6 : 128 bits. Plages privées : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Le DNS traduit un nom en IP ; menaces : spoofing et cache poisoning.</p>
+<h3>Pare-feu, proxy, VPN</h3>
+<ul><li><b>Pare-feu</b> : filtre le trafic selon des règles (paquets, stateful, NGFW).</li><li><b>Proxy</b> : intermédiaire (direct ou inverse), filtrage et cache.</li><li><b>VPN</b> : tunnel chiffré (IPsec, OpenVPN, WireGuard) pour l’accès distant et le Wi-Fi public.</li></ul>
+<div class="box"><b>À retenir</b><ul><li>Handshake TLS : Client Hello, Server Hello, certificat, échange de clés, communication chiffrée.</li><li>Refus par défaut : tout est interdit sauf ce qui est explicitement autorisé.</li></ul></div>
+<details><summary>Question : en quoi HTTPS protège-t-il ?</summary><p>TLS chiffre les données (confidentialité), détecte les modifications (intégrité) et authentifie le serveur par son certificat.</p></details>
+<details><summary>Question : TCP ou UDP pour une visioconférence ?</summary><p>UDP : plus rapide, sans retransmission, adapté au temps réel.</p></details></section>
+
+<section id="c3"><h2>3. Menaces, attaques et malwares</h2>
+<div class="obj"><b>Objectifs :</b> reconnaître les types de malwares et d’attaques, décrire la Kill Chain.</div>
+<div class="tb"><table><tr><th>Malware</th><th>Principe</th></tr>
+<tr><td>Virus</td><td>S’attache à un fichier, se propage à l’exécution</td></tr><tr><td>Ver</td><td>Se copie seul sur le réseau (WannaCry)</td></tr><tr><td>Trojan</td><td>Semble légitime, action malveillante (RAT)</td></tr><tr><td>Ransomware</td><td>Chiffre les données et demande une rançon (double extorsion possible)</td></tr><tr><td>Spyware / keylogger</td><td>Collecte secrète d’informations</td></tr><tr><td>Rootkit</td><td>Cache l’activité malveillante, accès admin</td></tr></table></div>
+<h3>Attaques courantes</h3>
+<ul><li><b>Phishing</b> (email), <b>smishing</b> (SMS), <b>vishing</b> (appel), <b>spear phishing</b> (ciblé).</li><li><b>Ingénierie sociale</b> : pretexting, baiting, quid pro quo.</li><li><b>Force brute</b> et <b>credential stuffing</b>.</li><li><b>DoS/DDoS</b> (botnet), <b>MITM</b> (Wi-Fi public, ARP/DNS spoofing, SSL stripping).</li><li><b>Zero-day</b>, <b>chaîne d’approvisionnement</b> (SolarWinds), <b>APT</b>.</li></ul>
+<h3>Cyber Kill Chain</h3>
+<ol><li>Reconnaissance</li><li>Armement</li><li>Livraison</li><li>Exploitation</li><li>Installation</li><li>Commande et contrôle</li><li>Actions sur objectifs</li></ol>
+<div class="box"><b>À retenir</b><ul><li>Plus on bloque tôt dans la chaîne, moins il y a de dégâts.</li><li>Parades : mises à jour, MFA, sauvegardes hors ligne, vigilance sur les liens, EDR, filtrage réseau.</li></ul></div>
+<details><summary>Question : quelle protection contre un ransomware ?</summary><p>Sauvegardes régulières et testées (dont hors ligne), correctifs, filtrage des emails, droits minimaux, EDR.</p></details></section>
+
+<section id="c4"><h2>4. Cryptographie et protection des données</h2>
+<div class="obj"><b>Objectifs :</b> distinguer chiffrement symétrique, asymétrique et hachage ; comprendre signatures, certificats et TLS.</div>
+<div class="tb"><table><tr><th>Famille</th><th>Principe</th><th>Exemples</th></tr>
+<tr><td>Symétrique</td><td>Même clé pour chiffrer et déchiffrer ; rapide</td><td>AES (DES obsolète)</td></tr>
+<tr><td>Asymétrique</td><td>Clé publique + clé privée ; échange de clés, signatures</td><td>RSA, ECC</td></tr>
+<tr><td>Hachage</td><td>Empreinte à sens unique de taille fixe</td><td>SHA-256 (MD5, SHA-1 à éviter)</td></tr></table></div>
+<h3>Mots de passe</h3>
+<p>Ne jamais stocker en clair. Utiliser bcrypt, Argon2 ou PBKDF2 avec un sel aléatoire (contre les rainbow tables) et une fonction lente (contre la force brute).</p>
+<h3>Signature, certificat, TLS</h3>
+<p>La signature : hash du document signé avec la clé privée, vérifié avec la clé publique (authenticité, intégrité, non-répudiation). Un certificat lie une clé publique à une identité, émis par une autorité de certification (PKI). TLS utilise l’asymétrique pour échanger les clés, puis le symétrique pour les données.</p>
+<div class="box"><b>À retenir</b><ul><li>Chiffrer au repos et en transit ; gérer les clés dans un KMS, jamais en dur dans le code.</li><li>Un hash ne se « déchiffre » pas.</li></ul></div>
+<details><summary>Question : pourquoi saler un mot de passe ?</summary><p>Pour que deux mots de passe identiques aient des hashs différents et rendre inefficaces les tables précalculées.</p></details></section>
+
+<section id="c5"><h2>5. Linux et sécurité des systèmes</h2>
+<div class="obj"><b>Objectifs :</b> naviguer dans Linux, lire les droits, surveiller les journaux, durcir SSH.</div>
+<p>Arborescence utile : <code>/etc</code> (configuration), <code>/home</code> (utilisateurs), <code>/var/log</code> (journaux), <code>/tmp</code> (temporaire, souvent abusé), <code>/bin</code> (commandes).</p>
+<h3>Droits</h3>
+<p>Format <code>rwx rwx rwx</code> (propriétaire, groupe, autres) avec r=4, w=2, x=1. Exemple : 755 = rwx r-x r-x.</p>
+<pre>ls -l fichier        # voir les droits
+chmod 755 script.sh  # modifier les droits
+chown user:grp f     # changer propriétaire
+sudo &lt;commande&gt;      # élévation temporaire
+grep "Failed password" /var/log/auth.log</pre>
+<ul><li>Utiliser <code>sudo</code> plutôt que root au quotidien ; journaliser sudo.</li><li>SSH : clés plutôt que mots de passe, connexion root désactivée (<code>/etc/ssh/sshd_config</code>).</li><li>Durcissement : mises à jour, services inutiles désactivés, pare-feu hôte.</li></ul>
+<details><summary>Question : que signifie chmod 640 ?</summary><p>Propriétaire lit et écrit (6), groupe lit (4), autres aucun accès (0).</p></details></section>
+
+<section id="c6"><h2>6. Sécurité des applications web</h2>
+<div class="obj"><b>Objectifs :</b> citer l’OWASP Top 10 (2021), expliquer injection SQL, XSS, CSRF, SSRF et leurs préventions.</div>
+<p>OWASP Top 10 : A01 contrôle d’accès défaillant, A02 défaillances cryptographiques, A03 injection, A04 conception non sécurisée, A05 mauvaise configuration, A06 composants vulnérables, A07 authentification défaillante, A08 intégrité des logiciels et données, A09 journalisation insuffisante, A10 SSRF.</p>
+<h3>Injection SQL</h3>
+<pre>// vulnérable
+db.query("SELECT * FROM users WHERE id = " + id)
+// sécurisé : requête paramétrée
+db.query("SELECT * FROM users WHERE id = ?", [id])</pre>
+<div class="tb"><table><tr><th>Attaque</th><th>Principe</th><th>Prévention</th></tr>
+<tr><td>XSS</td><td>Script injecté exécuté chez d’autres utilisateurs</td><td>Encodage des sorties, validation, CSP</td></tr>
+<tr><td>CSRF</td><td>Fait agir un utilisateur connecté à son insu</td><td>Jetons CSRF, cookies SameSite</td></tr>
+<tr><td>SSRF</td><td>Le serveur envoie des requêtes vers l’interne</td><td>Liste blanche d’URL, blocage des IP internes</td></tr>
+<tr><td>Path traversal</td><td><code>../../etc/passwd</code></td><td>Valider et normaliser les chemins</td></tr></table></div>
+<p>En-têtes utiles : Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, Referrer-Policy.</p>
+<div class="box"><b>À retenir</b><ul><li>Ne jamais faire confiance aux saisies : valider, nettoyer, paramétrer.</li><li>Erreurs sans informations sensibles ; journaliser.</li></ul></div>
+<details><summary>Question : comment prévenir l’injection SQL ?</summary><p>Requêtes paramétrées (prepared statements), validation des entrées, ORM, droits minimaux sur la base.</p></details></section>
+
+<section id="c7"><h2>7. Gestion des identités et des accès (IAM)</h2>
+<div class="obj"><b>Objectifs :</b> comparer RBAC et ABAC, expliquer MFA, SSO, OAuth 2.0, OIDC et JWT.</div>
+<ul><li><b>MFA</b> : ce que vous savez, avez, êtes.</li><li><b>RBAC</b> : droits par rôles (simple). <b>ABAC</b> : droits par attributs et politiques (fin, dynamique).</li><li><b>SSO</b> : une connexion pour plusieurs applications (SAML, OIDC).</li><li><b>OAuth 2.0</b> : autorisation déléguée sans partager le mot de passe. <b>OpenID Connect</b> : ajoute l’authentification.</li><li><b>JWT</b> : jeton signé en trois parties (en-tête, payload, signature).</li></ul>
+<div class="box"><b>À retenir</b><ul><li>OAuth = autorisation ; OIDC = identité.</li><li>Moindre privilège, revue régulière des droits, passkeys/WebAuthn pour aller sans mot de passe.</li></ul></div>
+<details><summary>Question : OAuth 2.0 authentifie-t-il l’utilisateur ?</summary><p>Non, c’est un cadre d’autorisation ; l’authentification est apportée par OpenID Connect.</p></details></section>
+
+<section id="c8"><h2>8. Défense réseau et supervision</h2>
+<div class="obj"><b>Objectifs :</b> différencier IDS et IPS, expliquer segmentation, DMZ, SIEM et logs.</div>
+<div class="tb"><table><tr><th></th><th>IDS</th><th>IPS</th></tr><tr><td>Action</td><td>Détecte et alerte</td><td>Détecte et bloque</td></tr><tr><td>Position</td><td>Passif</td><td>En ligne (risque de faux positifs)</td></tr><tr><td>Exemples</td><td>Snort</td><td>Suricata</td></tr></table></div>
+<ul><li><b>Segmentation</b> (VLAN, sous-réseaux) : limite la propagation. <b>DMZ</b> : héberge les services publics à l’écart du réseau interne.</li><li><b>SIEM</b> (Splunk, ELK, Sentinel, Wazuh) : collecte, corrèle les logs et génère des alertes.</li><li>Alertes typiques : échecs de connexion répétés (force brute), connexion depuis une IP inconnue, élévation de privilèges, trafic inhabituel.</li></ul>
+<details><summary>Question : pourquoi centraliser les logs ?</summary><p>Pour corréler des événements de sources différentes, détecter plus vite et conserver des preuves pour l’enquête et la conformité.</p></details></section>
+
+<section id="c9"><h2>9. Hacking éthique et tests d’intrusion</h2>
+<div class="obj"><b>Objectifs :</b> décrire la méthodologie d’un pentest et son cadre légal.</div>
+<ol><li>Cadrage (autorisation écrite, périmètre)</li><li>Reconnaissance</li><li>Scan et énumération (Nmap)</li><li>Recherche de vulnérabilités (Nessus, OpenVAS)</li><li>Exploitation (preuve, dans le périmètre)</li><li>Post-exploitation</li><li>Rapport (constat, preuve, risque, correction)</li><li>Nettoyage</li></ol>
+<p>Types : boîte noire, grise, blanche ; interne ou externe ; web ou réseau. Outils : Nmap, Wireshark, Burp Suite, OWASP ZAP, Metasploit. Divulgation responsable et bug bounty (Google VRP).</p>
+<div class="box w2"><b>Attention</b>Le rapport est le vrai livrable. Dépasser le périmètre est illégal et met fin à une carrière.</div>
+<details><summary>Question : boîte noire ou boîte blanche ?</summary><p>Boîte noire : aucune information préalable, comme un étranger. Boîte blanche : accès complet au code et à l’architecture.</p></details></section>
+
+<section id="c10"><h2>10. Réponse aux incidents et forensic</h2>
+<div class="obj"><b>Objectifs :</b> appliquer les 6 phases de réponse à incident, connaître les bases du forensic.</div>
+<ol><li>Préparation (rôles, contacts, sauvegardes testées)</li><li>Détection et analyse</li><li>Confinement (isoler sans éteindre, pour garder la mémoire)</li><li>Éradication</li><li>Rétablissement depuis des sauvegardes saines</li><li>Retour d’expérience</li></ol>
+<p>Forensic : collecte de preuves, analyse de logs, mémoire (Volatility), disque (Autopsy), réseau (Wireshark). Référentiels : MITRE ATT&CK, Kill Chain, threat intelligence (IoC : IP, domaine, hash).</p>
+<details><summary>Question : que faire en cas de fuite de données ?</summary><p>Activer le plan d’incident : confiner, préserver les preuves, éradiquer la cause, restaurer, notifier selon la loi (RGPD), puis tirer les leçons.</p></details></section>
+
+<section id="c11"><h2>11. Cloud, conteneurs et DevSecOps</h2>
+<div class="obj"><b>Objectifs :</b> appliquer la responsabilité partagée, sécuriser conteneurs et pipeline CI/CD.</div>
+<p><b>Responsabilité partagée</b> : le fournisseur sécurise le cloud (physique, infrastructure) ; le client sécurise ce qu’il y met (données, IAM, configuration). Les risques fréquents sont les buckets publics, les politiques IAM trop larges et les secrets exposés. Services AWS : IAM, KMS, VPC, Security Groups, CloudTrail, GuardDuty, WAF.</p>
+<pre>{"Effect":"Allow",
+ "Action":["s3:GetObject","s3:ListBucket"],
+ "Resource":["arn:aws:s3:::my-bucket","arn:aws:s3:::my-bucket/*"]}</pre>
+<p>Conteneurs : images officielles et minimales, scan (Trivy), exécution non-root, NetworkPolicy Kubernetes, secrets hors du code, supervision runtime (Falco).</p>
+<div class="tb"><table><tr><th>Contrôle</th><th>Cible</th><th>Outils</th></tr><tr><td>SAST</td><td>Code source</td><td>SonarQube, Semgrep</td></tr><tr><td>SCA</td><td>Dépendances</td><td>Snyk, Dependency-Check</td></tr><tr><td>DAST</td><td>Application en cours</td><td>OWASP ZAP, Burp</td></tr><tr><td>Image / IaC</td><td>Conteneurs, Terraform</td><td>Trivy, Checkov</td></tr><tr><td>Secrets</td><td>Dépôt Git</td><td>GitLeaks, TruffleHog</td></tr></table></div>
+<div class="box"><b>À retenir</b><ul><li>Shift Left : intégrer la sécurité dès le code et automatiser dans le CI/CD.</li><li>Secret exposé : le révoquer, le renouveler, le purger de l’historique.</li></ul></div>
+<details><summary>Question : SAST ou DAST ?</summary><p>SAST analyse le code sans l’exécuter (tôt) ; DAST teste l’application en fonctionnement (staging).</p></details></section>
+
+<section id="c12"><h2>12. GRC, carrière et certifications</h2>
+<div class="obj"><b>Objectifs :</b> situer les normes, choisir une voie et un parcours de certifications.</div>
+<div class="tb"><table><tr><th>Norme</th><th>Domaine</th></tr><tr><td>ISO 27001</td><td>Système de management de la sécurité</td></tr><tr><td>SOC 2</td><td>Sécurité, disponibilité, confidentialité</td></tr><tr><td>RGPD</td><td>Vie privée (Europe)</td></tr><tr><td>PCI DSS</td><td>Cartes de paiement</td></tr><tr><td>NIST, CIS</td><td>Cadres et bonnes pratiques</td></tr></table></div>
+<p>Gestion du risque : identifier, évaluer (vraisemblance, impact), prioriser, atténuer, surveiller. SSDLC : exigences, conception (modèle de menaces STRIDE), développement, tests, déploiement, maintenance.</p>
+<h3>Voies et certifications</h3>
+<ul><li><b>Bleue</b> (SOC, détection) : Security+, CySA+, BTL1.</li><li><b>Rouge</b> (pentest) : eJPT/PJPT, puis OSCP.</li><li><b>GRC</b> : CISA, CRISC, ISO 27001 Lead Implementer.</li><li><b>Management</b> : CISSP, CISM (après plusieurs années).</li><li><b>Cloud / DevSecOps</b> : AWS Security Specialty, CKA, Terraform Associate.</li></ul>
+<h3>Rythme conseillé (8 à 12 h par semaine)</h3>
+<p>Mois 1-2 réseau · 3-4 systèmes · 5-7 défense et Security+ · 8-12 pratique offensive encadrée · 12-18 spécialité. Règle des 50/50 : moitié lecture, moitié labo.</p>
+<details><summary>Question : par quelle certification commencer ?</summary><p>Security+ (éventuellement après Network+) : vocabulaire et réflexes de base, demandée même pour les profils offensifs.</p></details></section>
+<footer>Support pédagogique issu de quatre documents fournis. Usage légal uniquement.</footer>
+</div></body></html>
